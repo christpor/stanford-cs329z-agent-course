@@ -2,6 +2,16 @@
 - **Source:** [_iVIugwpiUI](https://www.youtube.com/watch?v=_iVIugwpiUI) | **Instructor:** CS329Z Staff (not named in transcript; John Yang inferred from course staff & CodeClash reference)
 - **Transcript:** [./transcript.md](./transcript.md) (13,076 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    P["Eval Protocol (Harness, Limits, pass^k)"] --> R["Run k Times"]
+    R --> FS["Grade Final DB / File State"]
+    FS --> B["Anti-Benchmaxing Checks"]
+    B -->|Score >80%| ROT["Rotate Fresh Tasks"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:06 - 36:36]`

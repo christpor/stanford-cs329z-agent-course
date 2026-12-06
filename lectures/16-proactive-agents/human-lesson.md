@@ -2,6 +2,17 @@
 - **Source:** [qGPH0rxoBwE](https://www.youtube.com/watch?v=qGPH0rxoBwE) | **Instructor:** Diyi Yang
 - **Transcript:** [./transcript.md](./transcript.md) (9,788 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    EV["Cheap Local Trigger / Timer"] --> WP["Wake Proxy"]
+    WP --> IG{"P(useful)*Benefit > (1-P)*Cost?"}
+    IG -->|No| SL["Stay Silent"]
+    IG -->|Yes| ACT["Propose / Confirm Outbox"]
+    ACT --> FB["Log Accept / Reject / Edit"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models

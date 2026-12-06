@@ -2,6 +2,16 @@
 - **Source:** [Vr1NzH8bT44](https://www.youtube.com/watch?v=Vr1NzH8bT44) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (14,138 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    P["Append-Only Prefix"] --> KV["KV Cache Hit"]
+    KV --> A["Causal Self-Attention"]
+    A --> D["Decoding (Temp / Top-p)"]
+    D --> O["Output / Tool Call"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 16:23]`

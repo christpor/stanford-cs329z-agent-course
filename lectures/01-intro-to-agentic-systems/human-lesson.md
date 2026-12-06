@@ -2,6 +2,19 @@
 - **Source:** [DGI4vucR71w](https://www.youtube.com/watch?v=DGI4vucR71w) | **Instructors:** Diyi Yang, Michael Ryan, John Yang
 - **Transcript:** [./transcript.md](./transcript.md) (10,069 words)
 
+## Visual TL;DR
+
+![L01 Visual TL;DR](./visual-tldr.jpg)
+
+```mermaid
+flowchart LR
+    M["Memory"] --> L["LLM Core"]
+    L --> P["Plan & Reason"]
+    P --> T["Tools & MCP"]
+    T -->|Act| E["Environment"]
+    E -->|Observe| M
+```
+
 ---
 
 ## 1. Core Thesis & Learning Trap `[00:05 - 08:19]`

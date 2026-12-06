@@ -2,6 +2,15 @@
 - **Source:** [svGRZtwuUs4](https://www.youtube.com/watch?v=svGRZtwuUs4) | **Instructor:** Diyi Yang
 - **Transcript:** [./transcript.md](./transcript.md) (11,526 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    UT["Untrusted Input (Web / Email)"] --> ZR["Zero-Tool Reader (Extract Fields)"]
+    ZR --> PL["Tool-Privileged Planner"]
+    PL --> VG["Programmatic Verify (Never Self-Report)"]
+```
 ---
 
 ## 1. Core Thesis & Threat Modeling

@@ -2,6 +2,17 @@
 - **Source:** [aDHf1r6ZZRA](https://www.youtube.com/watch?v=aDHf1r6ZZRA) | **Instructors:** Andrew Ng (Guest), Diyi Yang (Moderator)
 - **Transcript:** [./transcript.md](./transcript.md) (11,739 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    PR["Fast Sandboxed Prototype"] --> F["Find Real API / Env Failures"]
+    F --> EV["Freeze Evals + CI Checks"]
+    EV --> HR{"High Consequence?"}
+    HR -->|Yes| H["Mandatory Human Review"]
+    HR -->|No| SC["Scale Fast"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models

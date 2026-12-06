@@ -2,6 +2,16 @@
 - **Source:** [7GW-9ug2nvw](https://www.youtube.com/watch?v=7GW-9ug2nvw) | **Instructors:** Ryan Martin, Alex Shaw (Laude Institute)
 - **Transcript:** [./transcript.md](./transcript.md) (11,460 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    P["Task Package (Instruction + Docker + Oracle)"] --> A["Agent Container"]
+    A -->|Export Artifacts Only| TD["Tear Down Agent Container"]
+    TD --> V["Clean Verifier Container"]
+    V --> M["1:1 Instruction-Verifier Score"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 18:17]`

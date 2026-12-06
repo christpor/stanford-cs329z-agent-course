@@ -2,6 +2,17 @@
 - **Source:** [JC_pLC5EX_w](https://www.youtube.com/watch?v=JC_pLC5EX_w) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (13,977 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    W["Workflow First"] --> C{"Dynamic Branching?"}
+    C -->|Code Loop| CA["CodeAct (Single Script)"]
+    C -->|Tool Loop| RC["ReAct + Observation Masking"]
+    CA --> L["Immutable Event Log"]
+    RC --> L
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 08:07]`

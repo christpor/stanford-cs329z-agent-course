@@ -2,6 +2,16 @@
 - **Source:** [y2cwbmOy12U](https://www.youtube.com/watch?v=y2cwbmOy12U) | **Instructor:** CS329Z Staff (not named in transcript; John Yang inferred from course staff & SWE-smith/CodeClash references)
 - **Transcript:** [./transcript.md](./transcript.md) (12,061 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    S["Seed Tasks (Air-Gapped)"] --> D{"4x Oracle Pass?"}
+    D -->|No| X["Reject Flaky Task"]
+    D -->|Yes| TR["Collect & Clean Trajectories"]
+    TR --> COV["Check Domain Coverage + Anti-Cheat"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 14:19]`

@@ -2,6 +2,16 @@
 - **Source:** [kx6314HoVPI](https://www.youtube.com/watch?v=kx6314HoVPI) | **Instructor:** John Yang
 - **Transcript:** [./transcript.md](./transcript.md) (15,514 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    OBS["Clean Stdout + Capped Reads"] --> LLM["Model Consumes the Harness"]
+    LLM --> CMD["Minimal Bash + File Edit"]
+    CMD --> TST["Tests + Anti-Try/Except Lint"]
+    TST --> OBS
+```
 ---
 
 ## 1. Core Thesis & Mental Models

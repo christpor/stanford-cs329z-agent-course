@@ -2,6 +2,17 @@
 - **Source:** [q0Q-Hy8TTps](https://www.youtube.com/watch?v=q0Q-Hy8TTps) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (14,714 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart TD
+    T["Task"] --> Q{"Steps Known?"}
+    Q -->|Yes| LG["Typed Workflow (LangGraph / Python)"]
+    Q -->|No| RA["Dynamic ReAct Agent"]
+    LG --> EV["Eval Suite + DSPy / GEPA Optimize"]
+    RA --> EV
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 10:14]`

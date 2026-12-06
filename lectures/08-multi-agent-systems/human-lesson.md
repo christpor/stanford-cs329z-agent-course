@@ -2,6 +2,18 @@
 - **Source:** [TlX_ft_PQIM](https://www.youtube.com/watch?v=TlX_ft_PQIM) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (14,295 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart TD
+    G{"Cleanly Divisible?"} -->|No| S["Single Agent (Default)"]
+    G -->|Yes| O["Orchestrator (Agent-as-Tool)"]
+    O --> W1["Worker 1 (Disjoint Worktree)"]
+    O --> W2["Worker 2 (Disjoint Worktree)"]
+    W1 --> V["Deterministic Verify Gate"]
+    W2 --> V
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 18:15]`

@@ -2,6 +2,16 @@
 - **Source:** [qh5tP6PBZ6U](https://www.youtube.com/watch?v=qh5tP6PBZ6U) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (14,359 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart TD
+    H["Immutable Header (Safety Rules)"] --> WC["Working Context"]
+    EP["Episodic Logs (Append-Only)"] -->|Consolidate| SM["Semantic Memory (ADD/UPDATE/DELETE)"]
+    PR["Procedural Skills (Markdown / Voyager)"] --> WC
+    SM --> WC
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 22:22]`

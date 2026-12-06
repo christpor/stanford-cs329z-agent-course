@@ -2,6 +2,17 @@
 - **Source:** [e_m99aR7_3Q](https://www.youtube.com/watch?v=e_m99aR7_3Q) | **Instructor:** Michael Ryan
 - **Transcript:** [./transcript.md](./transcript.md) (15,143 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    E["Eval + Failed Traces"] --> G["GEPA / MIPROv2 Prompt Mutate"]
+    G --> C["Git Commit -> Re-Eval"]
+    C -->|Better| K["Keep Variant"]
+    C -->|Worse| R["Git Revert"]
+    K -->|Plateaus| D["Distill to Weights (SFT / GRPO)"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 10:15]`

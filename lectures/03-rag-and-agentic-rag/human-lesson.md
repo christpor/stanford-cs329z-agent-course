@@ -2,6 +2,19 @@
 - **Source:** [psLc-46GqY0](https://www.youtube.com/watch?v=psLc-46GqY0) | **Instructor:** Diyi Yang
 - **Transcript:** [./transcript.md](./transcript.md) (10,807 words)
 
+
+## Visual TL;DR
+
+![L03 Visual TL;DR](./visual-tldr.jpg)
+
+```mermaid
+flowchart LR
+    Q["Query Rewrite"] --> H["Hybrid BM25 + Dense"]
+    H --> R["Rerank Top-K"]
+    R --> V{"Evidence Enough?"}
+    V -->|No| Q
+    V -->|Yes| C["Cited Answer"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[06:15 - 20:23]`

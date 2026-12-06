@@ -2,6 +2,16 @@
 - **Source:** [s0S38lz6O7M](https://www.youtube.com/watch?v=s0S38lz6O7M) | **Instructor:** Diyi Yang
 - **Transcript:** [./transcript.md](./transcript.md) (11,868 words)
 
+
+## Visual TL;DR
+
+```mermaid
+flowchart LR
+    U["Host / Agent"] <-->|JSON-RPC| M["MCP Server"]
+    M --> L["tools/list + Schema"]
+    M --> E["tools/call (Auth Outside Context)"]
+    E --> S["Deterministic API / Python"]
+```
 ---
 
 ## 1. Core Thesis & Mental Models `[00:05 - 30:31]`

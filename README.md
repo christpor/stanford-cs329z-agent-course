@@ -4,6 +4,15 @@ A dual-track engineering repository for all 16 lectures of Stanford CS329Z (*Eng
 
 Raw lecture transcripts total ~285,000 tokens, which overwhelms context windows and degrades agent reasoning. This repository splits every lecture into a **human study track** (`human-lesson.md` with `[MM:SS]` timeline anchors) and an **agent execution track** (`agent-card.md`, <=13 lines / <=950 bytes each) routed on demand via [AGENTS.md](./AGENTS.md).
 
+## Course Architecture Map
+
+```mermaid
+flowchart LR
+    P1["1. System & RAG (L01-L06)"] --> P2["2. Memory & Multi-Agent (L07-L08)"]
+    P2 --> P3["3. Optimize & Eval (L09-L12)"]
+    P3 --> P4["4. Safety, Coding & Proactive (L13-L16)"]
+```
+
 ## 30-Second Setup
 
 <details>
