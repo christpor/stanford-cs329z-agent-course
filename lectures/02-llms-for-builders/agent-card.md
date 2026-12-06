@@ -1,0 +1,13 @@
+# L02 Agent Card: LLMs for Builders
+- **WHEN:** Selecting models, designing context layout, or optimizing inference and harnesses.
+- **DO:**
+  - Append messages/tool outputs sequentially to preserve KV-cache hits; never mutate prefixes.
+  - Start with 4 core tools (`read`, `write`, `edit`, `bash`) + FSM/JSON-schema decoding.
+  - Externalize >50% context inputs into files/vars for subagent `grep`/slicing (RLM).
+  - Route effort to task: low $T$/speculative decode for code/JSON; RLVR/SC for hard reasoning.
+- **NEVER:**
+  - Prepend new docs to context start mid-session (invalidates full KV cache).
+  - Compact non-negotiable safety rules out of an immutable system header.
+  - Bloat toolsets without measuring harness tax against a 4-tool baseline.
+- **VERIFY:** `Check prefix immutability, tool count justification, and schema-constrained output parsing.`
+- **HUMAN_DOC:** `./human-lesson.md`

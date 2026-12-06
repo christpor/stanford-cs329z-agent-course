@@ -1,0 +1,13 @@
+# L08 Agent Card: Multi-Agent Systems
+- **WHEN:** Deciding whether to split work across agents or coordinating parallel workers.
+- **DO:**
+  - Gate on single-agent first; spawn multi-agent only for cleanly divisible parallel work.
+  - Enforce disjoint file/line ownership and isolated Git worktrees per parallel worker.
+  - Prefer centralized `Agent-as-Tool` (scoped input, structured return) over group chat/handoffs.
+  - Verify upstream outputs deterministically (tests/diffs) before downstream use.
+- **NEVER:**
+  - Share a mutable working directory across parallel coding agents (clobbering/conflicts).
+  - Trust agent self-reported commitments without diff/test checks (32% CooperBench failures).
+  - Use multi-agent for tightly coupled sequential edits (adds cost and coordination failure).
+- **VERIFY:** `Confirm disjoint worktree paths, zero merge conflicts, and deterministic test pass on diffs.`
+- **HUMAN_DOC:** `./human-lesson.md`

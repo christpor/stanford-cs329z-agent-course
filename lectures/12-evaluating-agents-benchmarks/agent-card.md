@@ -1,0 +1,13 @@
+# L12 Agent Card: Evaluating Agents & Benchmarks
+- **WHEN:** Designing, running, or reporting agent evaluations and benchmark comparisons.
+- **DO:**
+  - Publish protocol: harness, temperature, turn/cost/time caps (no queue wait), `Pass@k` vs. `pass^k`.
+  - Grade final environment/DB state (`tau-bench`) rather than self-reported completion text.
+  - Require tasks exercising target tools (e.g., cross-app OS) with one-command reproducible setup.
+  - Rotate in private or rolling splits (`LiveCodeBench`) when static benchmarks pass 70%-90%.
+- **NEVER:**
+  - Compare models across undeclared or mismatched harnesses (harness confounding).
+  - Over-optimize post-training on one static benchmark (benchmaxing / `try-except` suppression).
+  - Use fragile multi-terminal setup or unverified surface-text grading.
+- **VERIFY:** `Protocol block complete, final-state assertions pass, multi-run variance reported.`
+- **HUMAN_DOC:** `./human-lesson.md`

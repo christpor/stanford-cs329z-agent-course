@@ -1,0 +1,13 @@
+# L04 Agent Card: Tool Use and MCP
+- **WHEN:** Integrating external APIs, exact computation, or Model Context Protocol (MCP) servers.
+- **DO:**
+  - Offload >2-digit arithmetic, date math, and live state lookups to deterministic Python/API tools.
+  - Cap retrieved passages <= 10-20 and place top evidence at context start or end.
+  - Wrap external APIs in MCP (`tools/list`, `tools/call`) with inbound/outbound auth isolation.
+  - Evaluate tool callers with AST/schema matching, abstention checks, and `pass^k` consistency.
+- **NEVER:**
+  - Expose raw API/LMS credentials inside agent context or prompt text.
+  - Output LLM-generated citations without programmatic verification against retrieved source IDs.
+  - Rely on `pass@k` alone for multi-turn production agents (`pass^k` is required).
+- **VERIFY:** `Run BFCL-style AST + abstention tests and verify pass^k > threshold with zero raw secrets in logs.`
+- **HUMAN_DOC:** `./human-lesson.md`

@@ -1,0 +1,13 @@
+# L10 Agent Card: Terminal-Bench & Harbor
+- **WHEN:** Building, packaging, or running terminal agent benchmarks and sandboxes.
+- **DO:**
+  - Package tasks as agent-agnostic dirs: `instruction`, `environment` (Dockerfile), `solution` (oracle), `tests` (verifier).
+  - Bake deps into images; use real software and realistic distractors over mocks.
+  - Run agent in Container A, tear down A, and verify artifacts in clean Container B.
+  - Semantically version tasks (`verifier-only` regrade-safe vs. `agent-facing` rerun-required).
+- **NEVER:**
+  - Couple tasks to one harness or leak env versions in `instruction`.
+  - Verify inside Container A (allows background-process tampering).
+  - Trust scalar scores without 1:1 instruction-verifier alignment and trajectory review.
+- **VERIFY:** `Oracle passes, starter fails in isolated Container B; 1:1 instruction-verifier mapping.`
+- **HUMAN_DOC:** `./human-lesson.md`

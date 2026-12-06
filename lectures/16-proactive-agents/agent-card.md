@@ -1,0 +1,13 @@
+# L16 Agent Card: Proactive Agents
+- **WHEN:** Building always-on, event/timer-triggered, or user-modeling agents.
+- **DO:**
+  - Gate LLM wakeups behind a cheap local/CPU Wake Proxy filtering actionable state changes.
+  - Use an expected-utility Interrupt Gate: act only when `P(useful) * Benefit > (1 - P) * Cost_FP`.
+  - Split Local Observer (2-3 week window, bystander removal) from Remote Executor; confirm external sends.
+  - Log accept, reject, and user-edit diffs to calibrate thresholds and handle preference drift.
+- **NEVER:**
+  - Poll cloud/GPU LLMs on idle checks or interrupt deep focus with low-utility guesses.
+  - Leak bystander data (Slack/video) or send external outbox messages unconfirmed.
+  - Rely on stale user-model propositions without confidence scores and recency retrieval.
+- **VERIFY:** `Wake Proxy filters idle polls, Interrupt Gate logs utility > threshold, outbox confirms sends.`
+- **HUMAN_DOC:** `./human-lesson.md`

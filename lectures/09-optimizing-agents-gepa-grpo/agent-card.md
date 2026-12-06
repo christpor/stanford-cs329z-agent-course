@@ -1,0 +1,13 @@
+# L09 Agent Card: Optimizing Agents (GEPA, GRPO, Distillation)
+- **WHEN:** Tuning prompts, harnesses, or distilling trajectories into smaller models.
+- **DO:**
+  - Define Data (rollouts), System, and a verifiable Metric before any edit.
+  - Start with context opt (GEPA/MIPROv2): keep a Pareto prompt pool and mutate from failed traces.
+  - Escalate to GRPO (Policy + Reference, group z-score) or on-policy reverse-KL distillation when context plateaus.
+  - Enforce `propose -> commit -> eval -> keep/revert` (AutoResearch) per iteration.
+- **NEVER:**
+  - Hand-tune prompts without a devset or skip re-optimizing after a base-model upgrade.
+  - Distill across a huge teacher-student gap or rely on sparse RL when token-level signal is needed.
+  - Keep unverified edits or ignore reward hacking in traces.
+- **VERIFY:** `Devset metric passes threshold; git log has only eval-gated commits.`
+- **HUMAN_DOC:** `./human-lesson.md`

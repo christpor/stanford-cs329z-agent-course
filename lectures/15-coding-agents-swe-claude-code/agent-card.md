@@ -1,0 +1,13 @@
+# L15 Agent Card: Coding Agents & Harness Evolution
+- **WHEN:** Building or benchmarking terminal coding agents and file-editing harnesses.
+- **DO:**
+  - Default to a minimal ReAct loop (bash + line-range edit + linter, `Mini-SWE-agent`); let strong models write ad-hoc scripts.
+  - Format observations explicitly: emit `(exit 0, no output)` on silent commands; cap file-viewer chunks.
+  - Use outcome-based execution rewards + multi-rollout (`3-5x`) evals for variance.
+  - Audit early turns for structured reproduction over aimless repo search.
+- **NEVER:**
+  - Use fragile `sed` edits or raw empty stdout that triggers apology/brace loops.
+  - Optimize gamed process rewards (bloated docstrings) or `try/except` error hiding.
+  - Keep failed+recovered noise in training context without masking.
+- **VERIFY:** `3-5x rollout variance reported, linter blocks error suppression, silent commands emit status.`
+- **HUMAN_DOC:** `./human-lesson.md`

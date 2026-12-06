@@ -1,0 +1,13 @@
+# L05 Agent Card: DSPy vs. LangGraph
+- **WHEN:** Choosing orchestration frameworks, I/O contracts, or optimizing prompts/harnesses.
+- **DO:**
+  - Define typed I/O signatures (`Literal`, Pydantic) and build domain evals before tuning.
+  - Use DSPy for Pythonic flow + offline GEPA; use LangGraph for state machines and retries.
+  - Run optimized DSPy modules inside LangGraph nodes with Temporal-style retry budgets.
+  - Return tool/code tracebacks to the agent and log traces (tokens, latency, state diffs).
+- **NEVER:**
+  - Use untyped string outputs where casing drift breaks downstream logic.
+  - Optimize domain agents on generic benchmarks (e.g., SWE-bench) instead of domain evals.
+  - Run long-horizon scripts without durable retries, timeouts, and trace logging.
+- **VERIFY:** `Run domain train/test evals (happy + edge) with typed signature checks and trace logs.`
+- **HUMAN_DOC:** `./human-lesson.md`

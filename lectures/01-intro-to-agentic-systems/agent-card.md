@@ -1,0 +1,13 @@
+# L01 Agent Card: Intro to Agentic Systems
+- **WHEN:** Designing, scoping, or debugging an agentic system vs. deterministic workflow.
+- **DO:**
+  - Default to deterministic workflows when steps are known; use ReAct loops only for dynamic branching.
+  - Debug failures across 3 layers: System (control flow/tools), Data (memory/prompts), and Eval.
+  - Validate tool calls via schema/constrained decoding and execute in a sandbox.
+  - Separate episodic logs, semantic summaries, and reusable procedural skills.
+- **NEVER:**
+  - Let lossy memory compression drop critical safety constraints (e.g., confirm-before-delete).
+  - Add multi-agent orchestration for raw capability alone when one strong model suffices.
+  - Trust capability benchmarks alone without consistency, robustness, and safety checks.
+- **VERIFY:** `Confirm control-flow choice (workflow vs. agent), schema validation, and 3-layer debug coverage.`
+- **HUMAN_DOC:** `./human-lesson.md`

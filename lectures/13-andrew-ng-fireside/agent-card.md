@@ -1,0 +1,13 @@
+# L13 Agent Card: Building & Evaluating Agents (Andrew Ng)
+- **WHEN:** Prototyping agent workflows or hardening them from 80% to production.
+- **DO:**
+  - Start with a minimal sandbox + bash/file harness to surface real API/env failures empirically.
+  - Automate human-legible step-by-step workflows first so deviations localize easily.
+  - Enforce deterministic sandboxing (dir locks, CI tests, security subagents) over eyeball review.
+  - Specify architecture tradeoffs (DB, auth, latency) and minimal diffs; require human review on high-stakes paths.
+- **NEVER:**
+  - Spend months on custom tool suites before running a quick prototype.
+  - Rely on prompts alone to prevent destructive production or auth bugs.
+  - Ship bloated AI patches or "vibe code" without architectural understanding.
+- **VERIFY:** `Sandbox boundaries, CI regression suite, and diff-size / high-stakes review pass.`
+- **HUMAN_DOC:** `./human-lesson.md`

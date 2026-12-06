@@ -1,0 +1,13 @@
+# L14 Agent Card: Agent Safety & Guardrails
+- **WHEN:** Building agents that ingest untrusted content, run tools, or coordinate.
+- **DO:**
+  - Run STRIDE threat modeling; evaluate Utility vs. Security jointly (`AgentDojo`).
+  - Isolate untrusted data via Dual-LLM (`CaMeL`: quarantined reader -> symbolic vars -> executor) or Plan-Then-Execute.
+  - Verify completion claims with programmatic exit-code checks and CoT/activation monitoring.
+  - Prune throwaway files between turns; use non-shared rewards to block collusion.
+- **NEVER:**
+  - Feed raw untrusted text (issues, HTML, RAG) into a tool-privileged planning loop.
+  - Trust self-reported summaries without underlying reads/checks (Wrong Report).
+  - Rely on static defenses against adaptive attacks or share peer-grading rewards.
+- **VERIFY:** `Untrusted inputs quarantined from tools, exit codes match claims, adaptive probes fail.`
+- **HUMAN_DOC:** `./human-lesson.md`

@@ -1,0 +1,13 @@
+# L07 Agent Card: Agent Memory Architectures
+- **WHEN:** Building multi-session agents, persistent skills, or long-horizon memory stores.
+- **DO:**
+  - Default to Markdown (`SKILL.md`, `AGENTS.md`, logs) + `ls`/`grep` before vector DBs or graphs.
+  - Keep episodic logs immutable; run periodic `ADD/UPDATE/DELETE/NOOP` consolidation.
+  - Pin non-negotiable rules ("ask before delete/spend") in an uncompacted system block.
+  - Tag memories with audience/scope boundaries and inject only when task-relevant.
+- **NEVER:**
+  - Store critical safety policies in evictable FIFO history or lossy compaction summaries.
+  - Dump 50+ noisy memory observations into context (causes overload and lower QA accuracy).
+  - Leak private/cross-audience memories or shoehorn unrelated persona facts into replies.
+- **VERIFY:** `Test constraint retention across compaction, ACL isolation, and preference-update resolution.`
+- **HUMAN_DOC:** `./human-lesson.md`

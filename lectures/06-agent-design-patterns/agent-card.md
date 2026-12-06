@@ -1,0 +1,13 @@
+# L06 Agent Card: Agent Design Patterns
+- **WHEN:** Architecting agent control flow, tool loops, or context harnesses.
+- **DO:**
+  - Use workflows (chaining, routing, parallel) for repeatable stages; ReAct/CodeAct for dynamic branching.
+  - Prefer CodeAct (`bash`/Python) over chatty JSON loops for multi-item iteration.
+  - Mask stale tool outputs on a fixed cadence before paying LLM compaction latency.
+  - Expose only skill names/descriptions upfront; load `SKILL.md` on demand via event log.
+- **NEVER:**
+  - Rely on intrinsic LLM self-reflection without external verifiers (CRITIC/unit tests).
+  - Pre-compile rigid plan-then-execute DAGs where CodeAct + parallel tool calls suffice.
+  - Run unguarded host permissions without acknowledging zero-guardrail risk (Pi tradeoff).
+- **VERIFY:** `Benchmark turns, solve rate, and token cost vs. a workflow or 4-tool CodeAct baseline.`
+- **HUMAN_DOC:** `./human-lesson.md`

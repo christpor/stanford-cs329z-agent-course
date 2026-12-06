@@ -1,0 +1,13 @@
+# L11 Agent Card: Better Data for Agents
+- **WHEN:** Curating synthetic tasks, RL curricula, or SFT trajectories for agent training.
+- **DO:**
+  - Filter via 3 stages: Valid Tasks -> Learnable (`1-7/8` pass) -> High-Signal Trajectories.
+  - Gate each task with 4x determinism: starter fails, reference passes 4 consecutive runs.
+  - Mask noisy recovery steps (`SWE-Prime`) in SFT; track unique repo/domain coverage.
+  - Air-gap synthetic task generators from eval repos and run LLM leakage/tamper monitors.
+- **NEVER:**
+  - Filter SFT data solely by "teacher succeeded" (collapses diversity to easy repos).
+  - Train RL on `0/8` or `8/8` tasks (zero gradient) or allow unprompted hardcoded errors.
+  - Ignore `git log` history leaks or `results.xml` tampering in rollouts.
+- **VERIFY:** `Reference passes 4/4, starter fails, leakage monitor clean, domain coverage verified.`
+- **HUMAN_DOC:** `./human-lesson.md`
