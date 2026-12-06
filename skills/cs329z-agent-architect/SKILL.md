@@ -49,4 +49,4 @@ Read only the reference module matching your current task:
 - **Build Strategy, Safety, Coding & Proactive Agents (L13–L16):** `references/safety-coding-proactive.md`
 
 ### Study / Self-Quiz Mode
-If the user asks to **quiz or drill** on CS329Z, pick 1 lecture from `/home/christ/Documents/Agent course STF/lessons/`, ask 3 scenario-based architecture/debugging questions (no trivia), and grade answers against the lesson notes with exact `[MM:SS]` references.
+If the user asks to **quiz or drill** on CS329Z, pick 1 lecture from `/home/christ/Documents/Agent course STF/lectures/*/human-lesson.md`, ask 3 scenario-based architecture/debugging questions (no trivia), and grade answers against the lesson notes with exact `[MM:SS]` references.

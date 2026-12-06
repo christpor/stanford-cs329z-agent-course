@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 3: RAG and Agentic RAG
 - **Source:** [psLc-46GqY0](https://www.youtube.com/watch?v=psLc-46GqY0) | **Instructor:** Diyi Yang
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/03_psLc-46GqY0_rag_and_agentic_rag.md` (10,807 words)
+- **Transcript:** [./transcript.md](./transcript.md) (10,807 words)
 
 ---
 

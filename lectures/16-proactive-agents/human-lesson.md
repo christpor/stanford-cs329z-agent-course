@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 16: Proactive Agents
 - **Source:** [qGPH0rxoBwE](https://www.youtube.com/watch?v=qGPH0rxoBwE) | **Instructor:** Diyi Yang
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/16_qGPH0rxoBwE_proactive_agents.md` (9,788 words)
+- **Transcript:** [./transcript.md](./transcript.md) (9,788 words)
 
 ---
 

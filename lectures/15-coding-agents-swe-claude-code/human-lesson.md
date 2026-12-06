@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 15: Coding Agents, SWE-bench & Harness Evolution
 - **Source:** [kx6314HoVPI](https://www.youtube.com/watch?v=kx6314HoVPI) | **Instructor:** John Yang
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/15_kx6314HoVPI_coding_agents_swe_claude_code.md` (15,514 words)
+- **Transcript:** [./transcript.md](./transcript.md) (15,514 words)
 
 ---
 

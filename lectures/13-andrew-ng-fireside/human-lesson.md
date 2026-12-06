@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 13: Andrew Ng Fireside Chat (Building & Evaluating Agents)
 - **Source:** [aDHf1r6ZZRA](https://www.youtube.com/watch?v=aDHf1r6ZZRA) | **Instructors:** Andrew Ng (Guest), Diyi Yang (Moderator)
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/13_aDHf1r6ZZRA_andrew_ng_fireside.md` (11,739 words)
+- **Transcript:** [./transcript.md](./transcript.md) (11,739 words)
 
 ---
 

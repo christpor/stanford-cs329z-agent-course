@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 9: Optimizing Agents (MIPRO, GEPA, GRPO, Distillation)
 - **Source:** [e_m99aR7_3Q](https://www.youtube.com/watch?v=e_m99aR7_3Q) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/09_e_m99aR7_3Q_optimizing_agents_gepa_grpo.md` (15,143 words)
+- **Transcript:** [./transcript.md](./transcript.md) (15,143 words)
 
 ---
 

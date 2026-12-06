@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 4: Tool Use and MCP
 - **Source:** [s0S38lz6O7M](https://www.youtube.com/watch?v=s0S38lz6O7M) | **Instructor:** Diyi Yang
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/04_s0S38lz6O7M_tool_use_and_mcp.md` (11,868 words)
+- **Transcript:** [./transcript.md](./transcript.md) (11,868 words)
 
 ---
 

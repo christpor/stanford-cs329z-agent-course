@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 6: Agent Design Patterns & Scaffolds
 - **Source:** [JC_pLC5EX_w](https://www.youtube.com/watch?v=JC_pLC5EX_w) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/06_JC_pLC5EX_w_agent_design_patterns.md` (13,977 words)
+- **Transcript:** [./transcript.md](./transcript.md) (13,977 words)
 
 ---
 

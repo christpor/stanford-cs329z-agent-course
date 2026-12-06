@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 2: Large Language Models (LLMs for Builders)
 - **Source:** [Vr1NzH8bT44](https://www.youtube.com/watch?v=Vr1NzH8bT44) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/02_Vr1NzH8bT44_llms_for_builders.md` (14,138 words)
+- **Transcript:** [./transcript.md](./transcript.md) (14,138 words)
 
 ---
 

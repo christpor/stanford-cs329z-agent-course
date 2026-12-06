@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 12: Evaluating Agents & Benchmarks
 - **Source:** [_iVIugwpiUI](https://www.youtube.com/watch?v=_iVIugwpiUI) | **Instructor:** CS329Z Staff (not named in transcript; John Yang inferred from course staff & CodeClash reference)
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/12__iVIugwpiUI_evaluating_agents_benchmarks.md` (13,076 words)
+- **Transcript:** [./transcript.md](./transcript.md) (13,076 words)
 
 ---
 

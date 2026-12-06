@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 11: Better Data for Agents
 - **Source:** [y2cwbmOy12U](https://www.youtube.com/watch?v=y2cwbmOy12U) | **Instructor:** CS329Z Staff (not named in transcript; John Yang inferred from course staff & SWE-smith/CodeClash references)
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/11_y2cwbmOy12U_better_data_for_agents.md` (12,061 words)
+- **Transcript:** [./transcript.md](./transcript.md) (12,061 words)
 
 ---
 

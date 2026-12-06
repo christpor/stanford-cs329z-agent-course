@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 7: Agent Memory Architectures
 - **Source:** [qh5tP6PBZ6U](https://www.youtube.com/watch?v=qh5tP6PBZ6U) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/07_qh5tP6PBZ6U_agent_memory_memgpt.md` (14,359 words)
+- **Transcript:** [./transcript.md](./transcript.md) (14,359 words)
 
 ---
 

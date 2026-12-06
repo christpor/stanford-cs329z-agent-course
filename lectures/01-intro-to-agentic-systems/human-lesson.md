@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 1: Introduction to Agentic Systems
 - **Source:** [DGI4vucR71w](https://www.youtube.com/watch?v=DGI4vucR71w) | **Instructors:** Diyi Yang, Michael Ryan, John Yang
-- **Transcript:** `/home/christ/transcripts/university_series/DGI4vucR71w_transcript.md` (10,069 words)
+- **Transcript:** [./transcript.md](./transcript.md) (10,069 words)
 
 ---
 

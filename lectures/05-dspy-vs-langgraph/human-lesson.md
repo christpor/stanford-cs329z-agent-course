@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 5: Frameworks & Orchestration (DSPy vs. LangGraph)
 - **Source:** [q0Q-Hy8TTps](https://www.youtube.com/watch?v=q0Q-Hy8TTps) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/05_q0Q-Hy8TTps_dspy_vs_langgraph.md` (14,714 words)
+- **Transcript:** [./transcript.md](./transcript.md) (14,714 words)
 
 ---
 

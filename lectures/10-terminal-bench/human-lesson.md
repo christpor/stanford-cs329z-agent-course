@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 10: Terminal-Bench & Harbor
 - **Source:** [7GW-9ug2nvw](https://www.youtube.com/watch?v=7GW-9ug2nvw) | **Instructors:** Ryan Martin, Alex Shaw (Laude Institute)
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/10_7GW-9ug2nvw_terminal_bench.md` (11,460 words)
+- **Transcript:** [./transcript.md](./transcript.md) (11,460 words)
 
 ---
 

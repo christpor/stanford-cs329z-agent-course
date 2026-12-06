@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 8: Multi-Agent Systems
 - **Source:** [TlX_ft_PQIM](https://www.youtube.com/watch?v=TlX_ft_PQIM) | **Instructor:** Michael Ryan
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/08_TlX_ft_PQIM_multi_agent_systems.md` (14,295 words)
+- **Transcript:** [./transcript.md](./transcript.md) (14,295 words)
 
 ---
 

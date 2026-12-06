@@ -1,6 +1,6 @@
 # Stanford CS329Z — Lecture 14: Agent Safety & Guardrails
 - **Source:** [svGRZtwuUs4](https://www.youtube.com/watch?v=svGRZtwuUs4) | **Instructor:** Diyi Yang
-- **Transcript:** `/home/christ/Documents/Agent course STF/transcripts/14_svGRZtwuUs4_agent_safety_guardrails.md` (11,526 words)
+- **Transcript:** [./transcript.md](./transcript.md) (11,526 words)
 
 ---
 
