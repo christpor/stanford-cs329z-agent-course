@@ -1,13 +1,12 @@
 # L16 Agent Card: Proactive Agents
-- **WHEN:** Building always-on, event/timer-triggered, or user-modeling agents.
+- **PROBLEM:** Proactive agents burn tokens polling idle state, interrupt during deep focus (`~50%` rejection), or leak bystander data.
+- **DIAGNOSE:** Check if a local wake proxy filters idle polls, how interrupt utility is scored, and what raw context leaves the device.
 - **DO:**
-  - Gate LLM wakeups behind a cheap local/CPU Wake Proxy filtering actionable state changes.
-  - Use an expected-utility Interrupt Gate: act only when `P(useful) * Benefit > (1 - P) * Cost_FP`.
-  - Split Local Observer (2-3 week window, bystander removal) from Remote Executor; confirm external sends.
-  - Log accept, reject, and user-edit diffs to calibrate thresholds and handle preference drift.
+  - Separate a cheap CPU Trigger + Wake Proxy (`OpenClaw`) from cloud/GPU inference so the LLM wakes only on real state changes.
+  - Gate interrupts on Horvitz utility: `P(useful) * Benefit > (1 - P) * Cost_FP`, querying the user model directly instead of brittle classifiers.
+  - Keep raw observation local (`2-3` week window), strip bystander data, confirm external sends, and log accept/reject/edit diffs (Coco F1: `0.2 -> 0.5`).
 - **NEVER:**
-  - Poll cloud/GPU LLMs on idle checks or interrupt deep focus with low-utility guesses.
-  - Leak bystander data (Slack/video) or send external outbox messages unconfirmed.
-  - Rely on stale user-model propositions without confidence scores and recency retrieval.
-- **VERIFY:** `Wake Proxy filters idle polls, Interrupt Gate logs utility > threshold, outbox confirms sends.`
+  - Wake an LLM on raw cron polls or interrupt without scoring false-positive cost (content accuracy topped at `~38%` vs `60%-70%` timing).
+  - Send raw screen/Slack logs with bystander data to remote tools or execute external outbox actions without user confirmation.
+- **VERIFY:** `Wake proxy filters no-op polls, interrupt gate enforces utility threshold, and external outbox actions require user confirmation.`
 - **HUMAN_DOC:** `./human-lesson.md`

@@ -1,13 +1,13 @@
 # L05 Agent Card: DSPy vs. LangGraph
-- **WHEN:** Choosing orchestration frameworks, I/O contracts, or optimizing prompts/harnesses.
+- **PROBLEM:** Multi-step pipelines break silently, drift on output types/casing, or crash mid-run without retries.
+- **DIAGNOSE:** Check if steps are known upfront (workflow vs. agent), inspect raw prompts, and verify typed signatures.
 - **DO:**
-  - Define typed I/O signatures (`Literal`, Pydantic) and build domain evals before tuning.
-  - Use DSPy for Pythonic flow + offline GEPA; use LangGraph for state machines and retries.
-  - Run optimized DSPy modules inside LangGraph nodes with Temporal-style retry budgets.
-  - Return tool/code tracebacks to the agent and log traces (tokens, latency, state diffs).
+  - Default to Python/LangGraph workflows when steps are known; use `ReAct` only for dynamic branching, and compose DSPy in LangGraph nodes.
+  - Define typed I/O (`Literal`, `datetime`, `str | None`) and build a domain train/test eval before tuning.
+  - Optimize small models offline with DSPy GEPA (~hundreds of rollouts, ~1M tokens)—lifted Gemma 3 12B from 55% (11/20) to 100% (20/20) on calendar extraction.
+  - Wrap flaky steps in Temporal-style retries/timeouts; trace tokens, latency, and state diffs (MLflow/LangSmith/LangFuse).
 - **NEVER:**
-  - Use untyped string outputs where casing drift breaks downstream logic.
-  - Optimize domain agents on generic benchmarks (e.g., SWE-bench) instead of domain evals.
-  - Run long-horizon scripts without durable retries, timeouts, and trace logging.
-- **VERIFY:** `Run domain train/test evals (happy + edge) with typed signature checks and trace logs.`
+  - Use untyped string signatures (casing drift: `positive` vs. `Negative`) or tune domain agents on SWE-bench scores.
+  - Ship optimizer prompts without inspecting raw prompts and matching evals to real intent (prevents eval hacking).
+- **VERIFY:** `Run domain eval with typed signature validation, raw prompt inspection, and retry/timeout trace logging.`
 - **HUMAN_DOC:** `./human-lesson.md`

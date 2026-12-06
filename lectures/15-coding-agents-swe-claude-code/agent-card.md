@@ -1,13 +1,12 @@
-# L15 Agent Card: Coding Agents & Harness Evolution
-- **WHEN:** Building or benchmarking terminal coding agents and file-editing harnesses.
+# L15 Agent Card: Coding Agents, SWE-bench & Harness Evolution
+- **PROBLEM:** Coding agents waste turns searching, break edits on empty stdout or line numbers, and hide bugs with `try/except`.
+- **DIAGNOSE:** Check early trajectories for aimless search (`90%` of turns in early SWE-bench), stdout format, and edit errors.
 - **DO:**
-  - Default to a minimal ReAct loop (bash + line-range edit + linter, `Mini-SWE-agent`); let strong models write ad-hoc scripts.
-  - Format observations explicitly: emit `(exit 0, no output)` on silent commands; cap file-viewer chunks.
-  - Use outcome-based execution rewards + multi-rollout (`3-5x`) evals for variance.
-  - Audit early turns for structured reproduction over aimless repo search.
+  - Default to a minimal bash + file-edit + linter loop (`Mini-SWE-agent` cut `100k+` lines to `~100`) and let strong models write ad-hoc helper scripts (`Live-SWE-agent`).
+  - Emit explicit status on empty stdout (`(no standard output)`), cap viewer chunks, and gate edits with line-range + linter checks (`SWE-agent`: `1.31% -> 12.47%`).
+  - Pair outcome tests with anti-`try/except` linting and benchmark harness edits across `3-5` rollouts for variance bounds.
 - **NEVER:**
-  - Use fragile `sed` edits or raw empty stdout that triggers apology/brace loops.
-  - Optimize gamed process rewards (bloated docstrings) or `try/except` error hiding.
-  - Keep failed+recovered noise in training context without masking.
-- **VERIFY:** `3-5x rollout variance reported, linter blocks error suppression, silent commands emit status.`
+  - Return raw empty stdout after silent commands (`rm -rf` caused 10-turn apology loops) or rely on brittle `sed` edits.
+  - Keep failed-then-recovered detour steps in SFT/few-shot context or judge harness changes on a single rollout.
+- **VERIFY:** `Anti-try/except lint passes, stdout returns explicit status on exit 0, and 3-5x rollout eval meets target.`
 - **HUMAN_DOC:** `./human-lesson.md`

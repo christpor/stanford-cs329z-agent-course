@@ -1,13 +1,12 @@
-# L13 Agent Card: Building & Evaluating Agents (Andrew Ng)
-- **WHEN:** Prototyping agent workflows or hardening them from 80% to production.
+# L13 Agent Card: Andrew Ng Fireside (Building & Evaluating Agents)
+- **PROBLEM:** Teams over-engineer harnesses without failure data or ship unverified vibe-coded patches to production.
+- **DIAGNOSE:** Check if a minimal sandboxed prototype surfaced real API/env limits, and whether tool code enforces sandbox boundaries.
 - **DO:**
-  - Start with a minimal sandbox + bash/file harness to surface real API/env failures empirically.
-  - Automate human-legible step-by-step workflows first so deviations localize easily.
-  - Enforce deterministic sandboxing (dir locks, CI tests, security subagents) over eyeball review.
-  - Specify architecture tradeoffs (DB, auth, latency) and minimal diffs; require human review on high-stakes paths.
+  - Prototype fast (`0% -> 80%`) in a minimal bash/sandbox harness to find real failures (e.g., actual API limits), then freeze evals + CI to reach `90%-98%`.
+  - Automate human-legible workflows first and enforce deterministic sandboxing (restrict file tools to one working directory).
+  - Supply architecture context (DB, auth, latency) + minimal-diff checks; mandate human review on small high-stakes paths (`~500` lines, auth, payments, prod).
 - **NEVER:**
-  - Spend months on custom tool suites before running a quick prototype.
-  - Rely on prompts alone to prevent destructive production or auth bugs.
-  - Ship bloated AI patches or "vibe code" without architectural understanding.
-- **VERIFY:** `Sandbox boundaries, CI regression suite, and diff-size / high-stakes review pass.`
+  - Rely on prompt instructions for safety or let agents touch prod data/backups without deterministic tool boundaries.
+  - Skip error analysis or rely on slow eyeball review (`10x-100x` slower) for routine code instead of CI tests and reviewer subagents.
+- **VERIFY:** `Tool sandbox restricts paths deterministically, CI regression passes, and high-stakes diffs have human sign-off.`
 - **HUMAN_DOC:** `./human-lesson.md`

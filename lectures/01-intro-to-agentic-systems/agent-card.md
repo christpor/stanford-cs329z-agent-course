@@ -1,13 +1,13 @@
 # L01 Agent Card: Intro to Agentic Systems
-- **WHEN:** Designing, scoping, or debugging an agentic system vs. deterministic workflow.
+- **PROBLEM:** Agent hallucinates, loops unpredictably, or drops user constraints on multi-step tasks.
+- **DIAGNOSE:** Check if control belongs in code (workflow) vs. LLM (agent); isolate failures across System, Data/Memory, and Eval layers.
 - **DO:**
-  - Default to deterministic workflows when steps are known; use ReAct loops only for dynamic branching.
-  - Debug failures across 3 layers: System (control flow/tools), Data (memory/prompts), and Eval.
-  - Validate tool calls via schema/constrained decoding and execute in a sandbox.
-  - Separate episodic logs, semantic summaries, and reusable procedural skills.
+  - Default to deterministic workflows when steps are known (Agentless, classic RAG); use ReAct (Think->Act->Observe) only for dynamic branching.
+  - Ground reasoning with tool observations (ReAct cut HotpotQA CoT 56% hallucination failure to 0%).
+  - Validate tool calls via 5 steps: Select -> Fill args -> Validate (schema/constrained decoding) -> Execute (sandbox) -> Return.
+  - Separate Episodic (logs), Semantic (summaries), and Procedural (skills) memory; pin constraints against lossy compression.
 - **NEVER:**
-  - Let lossy memory compression drop critical safety constraints (e.g., confirm-before-delete).
-  - Add multi-agent orchestration for raw capability alone when one strong model suffices.
-  - Trust capability benchmarks alone without consistency, robustness, and safety checks.
-- **VERIFY:** `Confirm control-flow choice (workflow vs. agent), schema validation, and 3-layer debug coverage.`
+  - Let lossy memory compression drop safety rules (e.g., email agent deleting emails after losing "always confirm before deleting").
+  - Add multi-agent orchestration for raw capability alone or skip adversarial UI/robustness checks (blank pop-ups broke 87% of web agents).
+- **VERIFY:** `Trace failing run across System/Data/Eval layers; confirm schema validation and constraint retention pass.`
 - **HUMAN_DOC:** `./human-lesson.md`

@@ -1,13 +1,13 @@
 # L06 Agent Card: Agent Design Patterns
-- **WHEN:** Architecting agent control flow, tool loops, or context harnesses.
+- **PROBLEM:** Agents waste turns on JSON loops, hallucinate self-corrections, or lose focus in bloated tool outputs.
+- **DIAGNOSE:** Check if control flow fits code patterns (Chaining, Routing, Parallel, Orchestrator, Evaluator) and check tool-output bloat.
 - **DO:**
-  - Use workflows (chaining, routing, parallel) for repeatable stages; ReAct/CodeAct for dynamic branching.
-  - Prefer CodeAct (`bash`/Python) over chatty JSON loops for multi-item iteration.
-  - Mask stale tool outputs on a fixed cadence before paying LLM compaction latency.
-  - Expose only skill names/descriptions upfront; load `SKILL.md` on demand via event log.
+  - Encode repeatable tasks as workflows first; use ReAct or CodeAct (Python/bash) for dynamic branching (CodeAct beats JSON/text in success and turns).
+  - Ground Evaluator-Optimizer / CRITIC loops with external verifiers (unit tests, search), not pure LLM self-reflection.
+  - Apply Observation Masking to truncate/drop stale tool outputs on a cadence before paying compaction latency.
+  - Use an append-only event log, Progressive Disclosure (`SKILL.md` metadata only), and 4 tools (`read`, `bash`, `edit`, `write`).
 - **NEVER:**
-  - Rely on intrinsic LLM self-reflection without external verifiers (CRITIC/unit tests).
-  - Pre-compile rigid plan-then-execute DAGs where CodeAct + parallel tool calls suffice.
-  - Run unguarded host permissions without acknowledging zero-guardrail risk (Pi tradeoff).
-- **VERIFY:** `Benchmark turns, solve rate, and token cost vs. a workflow or 4-tool CodeAct baseline.`
+  - Rely on intrinsic LLM self-reflection without external feedback, which degraded GSM8K and CommonsenseQA under controlled baselines.
+  - Run auto-mode harnesses like Pi with unguarded permissions on untrusted inputs without sandboxing.
+- **VERIFY:** `Confirm workflow-first routing, external verifier on critic loops, and observation masking on stale outputs.`
 - **HUMAN_DOC:** `./human-lesson.md`

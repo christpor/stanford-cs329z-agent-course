@@ -1,13 +1,12 @@
 # L10 Agent Card: Terminal-Bench & Harbor
-- **WHEN:** Building, packaging, or running terminal agent benchmarks and sandboxes.
+- **PROBLEM:** Agent evals flake, leak environment hints, or let agents tamper with tests via background processes.
+- **DIAGNOSE:** Inspect task packages for coupled harness code, runtime downloads/env rot, and 1:1 instruction-to-verifier alignment.
 - **DO:**
-  - Package tasks as agent-agnostic dirs: `instruction`, `environment` (Dockerfile), `solution` (oracle), `tests` (verifier).
-  - Bake deps into images; use real software and realistic distractors over mocks.
-  - Run agent in Container A, tear down A, and verify artifacts in clean Container B.
-  - Semantically version tasks (`verifier-only` regrade-safe vs. `agent-facing` rerun-required).
+  - Package tasks as agent-agnostic directories: concise `instruction` (`<10,000` chars), Dockerfile `environment` with baked dependencies, executable `solution` (Oracle), and `tests`.
+  - Run agent in container A, tear down container A, and mount only exported artifacts into clean container B for verification.
+  - Version tasks semantically: `verifier-only` patches regrade saved trajectories; `agent-facing` changes trigger full trial reruns.
 - **NEVER:**
-  - Couple tasks to one harness or leak env versions in `instruction`.
-  - Verify inside Container A (allows background-process tampering).
-  - Trust scalar scores without 1:1 instruction-verifier alignment and trajectory review.
-- **VERIFY:** `Oracle passes, starter fails in isolated Container B; 1:1 instruction-verifier mapping.`
+  - Leak environment versions/hints in `instruction`, test unstated requirements, or allow runtime internet access when reproducibility is required.
+  - Trust scalar pass percentages alone without inspecting full trajectories for reward hacks (e.g., Lean kernel bugs) or false-negative rigid verifiers.
+- **VERIFY:** `Oracle passes in clean container B, static/TOML and <10,000-char checks pass, and 1:1 instruction-verifier audit succeeds.`
 - **HUMAN_DOC:** `./human-lesson.md`

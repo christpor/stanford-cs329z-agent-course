@@ -1,13 +1,13 @@
 # L08 Agent Card: Multi-Agent Systems
-- **WHEN:** Deciding whether to split work across agents or coordinating parallel workers.
+- **PROBLEM:** Multi-agent setups cost more, clobber shared files, drop commitments, or trail a single strong agent.
+- **DIAGNOSE:** Check if the task splits cleanly into independent files/worktrees; if edits are sequential or coupled, use one agent.
 - **DO:**
-  - Gate on single-agent first; spawn multi-agent only for cleanly divisible parallel work.
-  - Enforce disjoint file/line ownership and isolated Git worktrees per parallel worker.
-  - Prefer centralized `Agent-as-Tool` (scoped input, structured return) over group chat/handoffs.
-  - Verify upstream outputs deterministically (tests/diffs) before downstream use.
+  - Start single-agent (Google Scaling Report: single agents beat multi-agent on Gemini and Claude Sonnet 4.5 on compiled tasks and PlanCraft).
+  - Assign disjoint file/line ownership and isolated Git worktrees per worker; never share a mutable working directory.
+  - Prefer centralized Orchestrator with `Agent-as-Tool` (scoped inputs, structured returns) over group chat or full handoffs.
+  - Gate worker outputs with deterministic checks (tests/diff inspection) before downstream use (CooperBench: 32% commitment failures).
 - **NEVER:**
-  - Share a mutable working directory across parallel coding agents (clobbering/conflicts).
-  - Trust agent self-reported commitments without diff/test checks (32% CooperBench failures).
-  - Use multi-agent for tightly coupled sequential edits (adds cost and coordination failure).
-- **VERIFY:** `Confirm disjoint worktree paths, zero merge conflicts, and deterministic test pass on diffs.`
+  - Let parallel workers edit overlapping files in one directory or assume unmerged worktree edits are complete.
+  - Trust peer claims without verification, or ignore collusion/conformity/takeover risks under shared boards or token pressure.
+- **VERIFY:** `Verify disjoint worktree ownership, zero merge conflicts, and deterministic test/diff pass on each worker output.`
 - **HUMAN_DOC:** `./human-lesson.md`

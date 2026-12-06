@@ -1,13 +1,12 @@
 # L09 Agent Card: Optimizing Agents (GEPA, GRPO, Distillation)
-- **WHEN:** Tuning prompts, harnesses, or distilling trajectories into smaller models.
+- **PROBLEM:** Hand-tuned prompts plateau, break on model upgrades, or stay too expensive/slow in production.
+- **DIAGNOSE:** Check whether Data (rollouts/demos), System, and a verifiable Metric exist, and whether context optimization has plateaued before touching weights.
 - **DO:**
-  - Define Data (rollouts), System, and a verifiable Metric before any edit.
-  - Start with context opt (GEPA/MIPROv2): keep a Pareto prompt pool and mutate from failed traces.
-  - Escalate to GRPO (Policy + Reference, group z-score) or on-policy reverse-KL distillation when context plateaus.
-  - Enforce `propose -> commit -> eval -> keep/revert` (AutoResearch) per iteration.
+  - Start with context opt (GEPA/MIPROv2): keep a Pareto prompt frontier, reflect on failed traces (`+8%` privacy lift on Papillon), and merge winning sub-modules.
+  - Enforce AutoResearch loop (`propose -> commit -> eval -> keep/revert`) and re-run optimization on every base-model upgrade.
+  - Escalate to weights only after context plateaus: GRPO (Policy + Reference only, group z-score) or on-policy reverse-KL distillation (Qwen3 AIME: `74%` vs `67%` RL, `55%` SFT).
 - **NEVER:**
-  - Hand-tune prompts without a devset or skip re-optimizing after a base-model upgrade.
-  - Distill across a huge teacher-student gap or rely on sparse RL when token-level signal is needed.
-  - Keep unverified edits or ignore reward hacking in traces.
-- **VERIFY:** `Devset metric passes threshold; git log has only eval-gated commits.`
+  - Hand-tune prompts without a devset/metric or skip checking traces for eval reward hacking.
+  - Distill across a huge teacher-student capability gap (e.g., GPT-5.6 to 3B student) where the student cannot learn the distribution.
+- **VERIFY:** `Devset metric improves over baseline on held-out eval and git log contains only eval-gated commits.`
 - **HUMAN_DOC:** `./human-lesson.md`

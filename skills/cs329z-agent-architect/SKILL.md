@@ -7,9 +7,18 @@ description: "Stanford CS329Z Engineering AI Agents playbook: Workflow vs. Agent
 
 Apply Stanford CS329Z (*Engineering AI Agents*, Lectures 1–16) principles whenever designing, debugging, optimizing, evaluating, or hardening an AI agent or skill.
 
-## 1. The 3-Layer Debug & Design Protocol (L01)
+## 1. Symptom-First Problem Router (L01–L16)
 
-When an agent underperforms or before building one, isolate the layer:
+When solving a real human/engineering problem, diagnose the symptom first, then load the matching `agent-card.md` (in `/home/christ/Documents/Agent course STF/lectures/*/agent-card.md`) or reference module:
+- **System / Data / Eval isolation:** L01 (`01-intro-to-agentic-systems`)
+- **KV cache / context / model tiering:** L02 (`02-llms-for-builders`)
+- **Hallucinations / exact IDs / lost-in-middle:** L03 (`03-rag-and-agentic-rag`) + L04 (`04-tool-use-and-mcp`)
+- **Workflow vs. agent / prompt fragility / bloat:** L05 (`05-dspy-vs-langgraph`) + L06 (`06-agent-design-patterns`)
+- **Forgotten rules / unsafe deletions / swarm collisions:** L07 (`07-agent-memory-memgpt`) + L08 (`08-multi-agent-systems`)
+- **Prompt regressions / flaky evals / benchmark gaming:** L09–L12
+- **Prototype-to-prod / prompt injection / coding loops / proactive spam:** L13–L16
+
+### 3-Layer Debug Protocol (L01)
 1. **System Layer:** Control flow (Workflow vs. Agent), harness/tools, KV-cache hygiene, memory, sandboxing.
 2. **Data Layer:** Trajectories, few-shot demos, synthetic tasks, coverage diversity, prompt/skill wording.
 3. **Evaluation Layer:** Metrics (`Pass@k` vs. `pass^k`), final-state grading, leakage/reward-hack checks.

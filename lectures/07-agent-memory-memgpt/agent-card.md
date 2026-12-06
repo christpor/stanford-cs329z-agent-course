@@ -1,13 +1,13 @@
-# L07 Agent Card: Agent Memory Architectures
-- **WHEN:** Building multi-session agents, persistent skills, or long-horizon memory stores.
+# L07 Agent Card: Agent Memory (MemGPT)
+- **PROBLEM:** Multi-session agents forget policies/preferences, lose progress, leak private context, or over-personalize.
+- **DIAGNOSE:** Check if failures come from missing procedures, stale preferences, or compacted rules, and if Markdown + `ls`/`grep` suffices.
 - **DO:**
-  - Default to Markdown (`SKILL.md`, `AGENTS.md`, logs) + `ls`/`grep` before vector DBs or graphs.
-  - Keep episodic logs immutable; run periodic `ADD/UPDATE/DELETE/NOOP` consolidation.
-  - Pin non-negotiable rules ("ask before delete/spend") in an uncompacted system block.
-  - Tag memories with audience/scope boundaries and inject only when task-relevant.
+  - Default to Markdown files (`SKILL.md`, `AGENTS.md`, logs) + `ls`/`grep` before standing up vector DBs or graphs.
+  - Keep append-only episodic logs immutable; run `ADD / UPDATE / DELETE / NOOP` consolidation (A-Mem/Mem0) to resolve contradictions.
+  - Pin non-negotiable rules ("ask before delete/spend") in an uncompacted system block, never in evictable FIFO history.
+  - Tag memories with scope boundaries, inject only when relevant, and extract workflows (AWM improved accuracy in 10-15 examples).
 - **NEVER:**
-  - Store critical safety policies in evictable FIFO history or lossy compaction summaries.
-  - Dump 50+ noisy memory observations into context (causes overload and lower QA accuracy).
-  - Leak private/cross-audience memories or shoehorn unrelated persona facts into replies.
-- **VERIFY:** `Test constraint retention across compaction, ACL isolation, and preference-update resolution.`
+  - Dump 50+ raw observations into context (LoCoMo showed 50 observations lowered QA accuracy via context overload).
+  - Store unverified noise or cross-audience private facts (leaking "lunch with rival recruiter" to boss) without scope filtering.
+- **VERIFY:** `Test preference update resolution, constraint retention after compaction, and cross-scope privacy isolation.`
 - **HUMAN_DOC:** `./human-lesson.md`

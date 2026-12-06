@@ -1,13 +1,13 @@
 # L04 Agent Card: Tool Use and MCP
-- **WHEN:** Integrating external APIs, exact computation, or Model Context Protocol (MCP) servers.
+- **PROBLEM:** Agents miscalculate math, ignore mid-context evidence, fabricate citations, or pass unvalidated/credentialed tool calls.
+- **DIAGNOSE:** Check if the LLM does >2-digit math/date math in text, and inspect where top-k evidence sits in the prompt (start/end vs. middle).
 - **DO:**
-  - Offload >2-digit arithmetic, date math, and live state lookups to deterministic Python/API tools.
-  - Cap retrieved passages <= 10-20 and place top evidence at context start or end.
-  - Wrap external APIs in MCP (`tools/list`, `tools/call`) with inbound/outbound auth isolation.
-  - Evaluate tool callers with AST/schema matching, abstention checks, and `pass^k` consistency.
+  - Offload >2-digit arithmetic, logic, and live lookups to deterministic tools (GPT-4 3-digit multiplication hit only 59%).
+  - Cap context at <=10-20 docs and place top evidence at start/end (GPT-3.5-Turbo dropped from 88% to ~no-search baseline in the middle).
+  - Expose APIs via MCP (`tools/list` + `tools/call`) with an auth boundary so raw API/LMS tokens never enter agent context.
+  - Evaluate callers with BFCL AST/abstention checks, programmatic citation checks (search engines hit ~75% precision), and `pass^k`.
 - **NEVER:**
-  - Expose raw API/LMS credentials inside agent context or prompt text.
-  - Output LLM-generated citations without programmatic verification against retrieved source IDs.
-  - Rely on `pass@k` alone for multi-turn production agents (`pass^k` is required).
-- **VERIFY:** `Run BFCL-style AST + abstention tests and verify pass^k > threshold with zero raw secrets in logs.`
+  - Ship multi-turn agents on `pass@k` alone instead of `pass^k`, or trust LLM citations without source-ID verification.
+  - Place critical evidence in the middle of 10-20+ chunks or expose raw credentials in tool schemas.
+- **VERIFY:** `Run AST schema + abstention tests, programmatic citation check, and multi-run pass^k consistency check.`
 - **HUMAN_DOC:** `./human-lesson.md`

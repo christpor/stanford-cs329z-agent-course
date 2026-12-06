@@ -1,13 +1,13 @@
 # L02 Agent Card: LLMs for Builders
-- **WHEN:** Selecting models, designing context layout, or optimizing inference and harnesses.
+- **PROBLEM:** Long-context agent calls get slow, expensive, miss buried facts, or break JSON and safety rules.
+- **DIAGNOSE:** Check if context prefixes mutate mid-session (busting KV cache) and if >50% context or multi-doc inputs are stuffed in one prompt.
 - **DO:**
-  - Append messages/tool outputs sequentially to preserve KV-cache hits; never mutate prefixes.
-  - Start with 4 core tools (`read`, `write`, `edit`, `bash`) + FSM/JSON-schema decoding.
-  - Externalize >50% context inputs into files/vars for subagent `grep`/slicing (RLM).
-  - Route effort to task: low $T$/speculative decode for code/JSON; RLVR/SC for hard reasoning.
+  - Keep context append-only; never prepend docs to the start so KV-cache hits hold and TPOT stays low.
+  - Externalize >50% context/multi-doc inputs into a code var/file (RLM) for subagent `grep`/slicing—avoiding OOLONG rot (~90-100% to ~10%) and letting GPT-5 Mini beat GPT-5.
+  - Start with 4 core tools (`read`, `write`, `edit`, `bash`) + FSM/JSON-schema constrained decoding (SGLang).
+  - Pin safety rules in an immutable header excluded from compaction; match reasoning effort/self-consistency to verifiability.
 - **NEVER:**
-  - Prepend new docs to context start mid-session (invalidates full KV cache).
-  - Compact non-negotiable safety rules out of an immutable system header.
-  - Bloat toolsets without measuring harness tax against a 4-tool baseline.
-- **VERIFY:** `Check prefix immutability, tool count justification, and schema-constrained output parsing.`
+  - Stuff full inboxes/corpora into raw context, where compaction can drop rules like "confirm with me before deleting".
+  - Rely on unverified RLHF preferences alone without RLVR, which incentivizes sycophancy over truth.
+- **VERIFY:** `Confirm append-only message logs, schema-constrained output validation, and immutable safety headers.`
 - **HUMAN_DOC:** `./human-lesson.md`

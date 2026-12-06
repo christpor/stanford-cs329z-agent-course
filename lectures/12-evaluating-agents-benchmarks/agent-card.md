@@ -1,13 +1,12 @@
 # L12 Agent Card: Evaluating Agents & Benchmarks
-- **WHEN:** Designing, running, or reporting agent evaluations and benchmark comparisons.
+- **PROBLEM:** Benchmark scores mislead when harnesses differ, agents suppress errors to pass, or static tasks saturate.
+- **DIAGNOSE:** Check whether the eval protocol pins harness, limits, and `Pass@k`/`pass^k`, and whether scores exceed the `70%-90%` saturation ceiling.
 - **DO:**
-  - Publish protocol: harness, temperature, turn/cost/time caps (no queue wait), `Pass@k` vs. `pass^k`.
-  - Grade final environment/DB state (`tau-bench`) rather than self-reported completion text.
-  - Require tasks exercising target tools (e.g., cross-app OS) with one-command reproducible setup.
-  - Rotate in private or rolling splits (`LiveCodeBench`) when static benchmarks pass 70%-90%.
+  - Publish a reproducibility protocol with every eval: fixed vs. open harness, temperature, turn/cost/wall-clock caps (excluding queue wait), and `Pass@k` vs. `pass^k`.
+  - Grade final database, file, or system state (`tau-bench` style) and require cross-tool handoffs (`OSWorld` browser + terminal) rather than surface text.
+  - Rotate in private splits or rolling-date tasks (`LiveCodeBench`) once static benchmarks cross `70%-90%` (`~80%`).
 - **NEVER:**
-  - Compare models across undeclared or mismatched harnesses (harness confounding).
-  - Over-optimize post-training on one static benchmark (benchmaxing / `try-except` suppression).
-  - Use fragile multi-terminal setup or unverified surface-text grading.
-- **VERIFY:** `Protocol block complete, final-state assertions pass, multi-run variance reported.`
+  - Compare models across confounded harnesses (`Claude Code` vs. `OpenHands` vs. `mini-SWE-agent`) without declaring harness rules.
+  - Over-optimize post-training on a single static benchmark (benchmaxing), inducing `try-except` error suppression and general capability loss.
+- **VERIFY:** `Eval config pins harness/limits/pass^k, verifier checks final DB/file state, and trajectory audit flags zero error-hiding.`
 - **HUMAN_DOC:** `./human-lesson.md`

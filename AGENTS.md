@@ -1,28 +1,27 @@
-# AGENTS.md — Stanford CS329Z Just-In-Time Router
+# AGENTS.md — Stanford CS329Z Symptom-First Agent Router
 
-**Law:** Never load `./lectures/*/transcript.md` or all `human-lesson.md` files into context. Load ONLY the 1 `agent-card.md` matching your task.
+**Law:** Never load `./lectures/*/transcript.md` or all `human-lesson.md` files into context. Load ONLY the 1–2 `agent-card.md` playbooks matching the human symptom.
 
-## Task -> Agent Card Router
+## Human Symptom -> Problem-Solver Card
 
-| If your task involves... | Read ONLY |
+| Human Problem / Symptom | Read ONLY |
 |---|---|
-| Debugging System/Data/Eval layers or Workflow vs. Agent | `./lectures/01-intro-to-agentic-systems/agent-card.md` |
-| Model selection, KV-cache hygiene, decoding, context limits | `./lectures/02-llms-for-builders/agent-card.md` |
-| Retrieval, chunking, reranking, BM25 vs. Agentic RAG | `./lectures/03-rag-and-agentic-rag/agent-card.md` |
-| Function calling, tool schemas, MCP servers, `pass^k` | `./lectures/04-tool-use-and-mcp/agent-card.md` |
-| Typed workflows, DSPy vs. LangGraph, durable retries | `./lectures/05-dspy-vs-langgraph/agent-card.md` |
-| ReAct, CodeAct, observation masking, minimal harnesses | `./lectures/06-agent-design-patterns/agent-card.md` |
-| Episodic/semantic/procedural memory, MemGPT, compaction | `./lectures/07-agent-memory-memgpt/agent-card.md` |
-| Multi-agent swarms, git worktrees, agent-as-tool, A2A | `./lectures/08-multi-agent-systems/agent-card.md` |
-| Prompt/skill optimization (GEPA, MIPROv2) vs. GRPO/SFT | `./lectures/09-optimizing-agents-gepa-grpo/agent-card.md` |
-| Containerized eval tasks, Harbor, instruction-verifier alignment | `./lectures/10-terminal-bench/agent-card.md` |
-| Synthetic tasks, 4x determinism gate, trajectory hygiene | `./lectures/11-better-data-for-agents/agent-card.md` |
-| Benchmark design, final-state grading, anti-benchmaxing | `./lectures/12-evaluating-agents-benchmarks/agent-card.md` |
-| Prototyping vs. scaling, sandbox boundaries, HITL routing | `./lectures/13-andrew-ng-fireside/agent-card.md` |
-| Prompt injection, dual-context isolation, STRIDE, anti-collusion | `./lectures/14-agent-safety-guardrails/agent-card.md` |
-| Coding agents, bash/edit loops, clean stdout formatting | `./lectures/15-coding-agents-swe-claude-code/agent-card.md` |
-| Proactive triggers, interrupt utility gates, local-only observers | `./lectures/16-proactive-agents/agent-card.md` |
+| Agent fails randomly; unsure if system, data, or eval broke | `./lectures/01-intro-to-agentic-systems/agent-card.md` |
+| Slow/expensive inference, broken KV cache, long-context misses | `./lectures/02-llms-for-builders/agent-card.md` |
+| Chatbot invents facts, misses exact IDs, or drops middle docs | `./lectures/03-rag-and-agentic-rag/agent-card.md` |
+| Bad math/dates, brittle API glue, leaked tool secrets | `./lectures/04-tool-use-and-mcp/agent-card.md` |
+| Unpredictable branching or fragile hand-written prompts | `./lectures/05-dspy-vs-langgraph/agent-card.md` |
+| Too many chatty JSON turns, context overflow, slow loops | `./lectures/06-agent-design-patterns/agent-card.md` |
+| Agent forgets rules, deletes data, or repeats stale prefs | `./lectures/07-agent-memory-memgpt/agent-card.md` |
+| Multi-agent swarm burns credits, collides files, cascades errors | `./lectures/08-multi-agent-systems/agent-card.md` |
+| Prompt edits fix 1 bug and break 3 old cases | `./lectures/09-optimizing-agents-gepa-grpo/agent-card.md` |
+| Agent cheats grader or passes locally but fails clean env | `./lectures/10-terminal-bench/agent-card.md` |
+| Training/eval tasks are flaky or lack domain diversity | `./lectures/11-better-data-for-agents/agent-card.md` |
+| High benchmark score in dev, weak in real usage | `./lectures/12-evaluating-agents-benchmarks/agent-card.md` |
+| Over-engineered prototype or unsafe autonomous edits | `./lectures/13-andrew-ng-fireside/agent-card.md` |
+| Untrusted web/email text hijacks tools or leaks private data | `./lectures/14-agent-safety-guardrails/agent-card.md` |
+| Coding agent wanders repo, hides errors, floods stdout | `./lectures/15-coding-agents-swe-claude-code/agent-card.md` |
+| Proactive assistant spams user or burns idle tokens | `./lectures/16-proactive-agents/agent-card.md` |
 
 ## Skill & Human Docs
-- Reusable agent skill: `./skills/cs329z-agent-architect/SKILL.md`
-- Human study guide: `./README.md` (deep notes in `./lectures/<nn>-<slug>/human-lesson.md`)
+- Skill: `./skills/cs329z-agent-architect/SKILL.md` | Human study hub: `./README.md`

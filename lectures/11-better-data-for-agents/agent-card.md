@@ -1,13 +1,12 @@
 # L11 Agent Card: Better Data for Agents
-- **WHEN:** Curating synthetic tasks, RL curricula, or SFT trajectories for agent training.
+- **PROBLEM:** Scaling raw trajectories wastes compute, bakes in noisy recovery loops, and collapses domain coverage.
+- **DIAGNOSE:** Audit task flake rate (`0/N` vs `4/4` oracle pass), unique repo coverage after filtering, and rollout logs for cheating.
 - **DO:**
-  - Filter via 3 stages: Valid Tasks -> Learnable (`1-7/8` pass) -> High-Signal Trajectories.
-  - Gate each task with 4x determinism: starter fails, reference passes 4 consecutive runs.
-  - Mask noisy recovery steps (`SWE-Prime`) in SFT; track unique repo/domain coverage.
-  - Air-gap synthetic task generators from eval repos and run LLM leakage/tamper monitors.
+  - Enforce CodeMidas 4x determinism gate: starter fails, reference solution passes `4` consecutive runs (5k filtered beat 8k unfiltered).
+  - Keep RL tasks in the Goldilocks band (`1-7` of `8` rollouts passing) and refresh `0/N` or `8/8` tasks via dynamic curriculum.
+  - Mask noisy exploration in SFT (`SWE-Prime` masked to `~60%` actions, matching 10k with `1,000` traces) and add corrective negative traces.
 - **NEVER:**
-  - Filter SFT data solely by "teacher succeeded" (collapses diversity to easy repos).
-  - Train RL on `0/8` or `8/8` tasks (zero gradient) or allow unprompted hardcoded errors.
-  - Ignore `git log` history leaks or `results.xml` tampering in rollouts.
-- **VERIFY:** `Reference passes 4/4, starter fails, leakage monitor clean, domain coverage verified.`
+  - Filter SFT by teacher success alone (collapsed `SWE-smith` to `40 of 128` repos) or skip air-gapping synthetic generators from evals.
+  - Allow unmonitored rollouts that leak future `git` history, lookup internet answers, or tamper with `results.xml`.
+- **VERIFY:** `Starter fails, oracle passes 4/4 runs, rollout monitor flags zero leaks/tampering, and domain coverage holds.`
 - **HUMAN_DOC:** `./human-lesson.md`

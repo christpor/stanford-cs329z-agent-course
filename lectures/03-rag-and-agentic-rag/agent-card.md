@@ -1,13 +1,13 @@
 # L03 Agent Card: RAG and Agentic RAG
-- **WHEN:** Building retrieval pipelines, chunking corpora, or grounding agent answers in external docs.
+- **PROBLEM:** RAG answers miss exact IDs, cite wrong/stale passages, leak unauthorized docs, or hallucinate on bad hits.
+- **DIAGNOSE:** Check `Failed@k`/`Hit@k`/`MRR` on exact-ID vs. paraphrase queries, and verify caller permissions filter retrieval before context entry.
 - **DO:**
-  - Chunk 100-500 tokens (10-20% overlap), index into dense + BM25, and fuse via RRF.
-  - Prepend 50-100 situating tokens (Contextual Retrieval) or use late chunking on ambiguous docs.
-  - Insert a CRAG relevance gate before generation to rewrite queries or fallback on low confidence.
-  - Filter vector/BM25 queries by caller permissions before chunks enter context.
+  - Chunk at 100-500 tokens (10-20% overlap), index in dense embeddings + BM25, and fuse via Reciprocal Rank Fusion (RRF).
+  - Prepend 50-100 situating tokens (Contextual Retrieval) or use Late Chunking—Contextual Embeddings + BM25 cut `Failed@20` from 5% to 2.9%.
+  - Add a CRAG relevance grader (`correct`/`incorrect`/`ambiguous`) before generation to rewrite queries or fallback-search on weak hits.
+  - Filter retrieval by caller permissions before context entry; match index to scope (flat hybrid, RAPTOR, GraphRAG).
 - **NEVER:**
-  - Rely on dense-only search for exact IDs/codes or uncalibrated raw score fusion.
-  - Treat retrieved text as trusted instructions (guard against prompt injection).
-  - Deploy GraphRAG/RAPTOR when flat hybrid chunks solve factoid lookup cheaper and faster.
-- **VERIFY:** `Measure Hit@k/Failed@20/NDCG@k on hybrid RRF and verify ACL filtering before context injection.`
+  - Rely on dense-only or BM25-only retrieval, which misses either exact codes/IDs or paraphrases.
+  - Feed unvetted retrieved text to generation without access-control filtering or prompt-injection isolation.
+- **VERIFY:** `Run Hit@k/Failed@k eval on exact-ID and paraphrase queries plus an unauthorized-doc access test.`
 - **HUMAN_DOC:** `./human-lesson.md`
